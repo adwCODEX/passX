@@ -1,0 +1,130 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:passX.ViewModels"
+        xmlns:models="using:passX.Core.Vault"
+        mc:Ignorable="d" d:DesignWidth="440" d:DesignHeight="600"
+        x:Class="passX.Views.QuickAssistWindow"
+        x:DataType="vm:QuickAssistViewModel"
+        Width="440"
+        Height="600"
+        MinWidth="380"
+        MinHeight="460"
+        Topmost="True"
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://passX/Assets/main-logo.png"
+        Title="passX Quick Assist">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Spacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Text="passX Quick Assist" FontSize="17" FontWeight="Bold" />
+                    <TextBlock Text="{Binding AppHeader}" FontSize="12" Opacity="0.75" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="{Binding ManualToggleText}" Command="{Binding ToggleManualModeCommand}" FontSize="11" />
+            </Grid>
+
+            <Border Padding="8" CornerRadius="6" BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                <StackPanel Spacing="3">
+                    <TextBlock Text="{Binding UiaStatusText}" FontSize="11" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding DetectedRulesText}" FontSize="11" Opacity="0.75" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="6" IsVisible="{Binding HasMatches}">
+                <TextBlock Text="Saved Logins for This App" FontWeight="SemiBold" FontSize="13" />
+                <ItemsControl ItemsSource="{Binding Matches}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:VaultEntry">
+                            <Border Margin="0,0,0,6" Padding="8" CornerRadius="6"
+                                    BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12" />
+                                        <TextBlock Text="{Binding Username}" FontSize="11" Opacity="0.7" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="Copy"
+                                            Command="{Binding $parent[Window].((vm:QuickAssistViewModel)DataContext).CopyMatchCommand}"
+                                            CommandParameter="{Binding}" FontSize="11" />
+                                    <Button Grid.Column="2" Content="Auto-Type"
+                                            Command="{Binding $parent[Window].((vm:QuickAssistViewModel)DataContext).TypeMatchCommand}"
+                                            CommandParameter="{Binding}" FontSize="11" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <Border Padding="12" CornerRadius="8" BorderThickness="1"
+                    BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}"
+                    Background="{DynamicResource SystemControlBackgroundChromeMediumLowBrush}">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Generated Password" FontWeight="SemiBold" FontSize="13" />
+                        <TextBlock Grid.Column="1" Text="{Binding ConfidenceText}" FontSize="11" Opacity="0.75" />
+                    </Grid>
+
+                    <SelectableTextBlock Text="{Binding GeneratedPassword}"
+                                         FontFamily="Consolas, Courier New, monospace"
+                                         FontSize="14"
+                                         TextWrapping="Wrap" />
+
+                    <Border Background="{Binding EntropyBadgeBrush}" CornerRadius="4" Padding="8,3" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding EntropyBadgeText}" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Type into App" Command="{Binding TypeGeneratedCommand}" FontWeight="SemiBold" />
+                        <Button Content="Copy" Command="{Binding CopyGeneratedCommand}" />
+                        <Button Content="Regenerate" Command="{Binding RegenerateCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border IsVisible="{Binding IsManualMode}" Padding="12" CornerRadius="8"
+                    BorderThickness="1" BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Manual Rules &amp; Save to Vault" FontWeight="SemiBold" FontSize="13" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="Min Length" FontSize="11" />
+                            <NumericUpDown Value="{Binding MinLength}" Minimum="1" Maximum="128" FormatString="0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock Text="Max Length" FontSize="11" />
+                            <NumericUpDown Value="{Binding MaxLength}" Minimum="1" Maximum="128" FormatString="0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <WrapPanel Orientation="Horizontal" ItemSpacing="10">
+                        <CheckBox Content="Upper" IsChecked="{Binding AllowUppercase}" FontSize="12" />
+                        <CheckBox Content="Lower" IsChecked="{Binding AllowLowercase}" FontSize="12" />
+                        <CheckBox Content="Digits" IsChecked="{Binding AllowDigits}" FontSize="12" />
+                        <CheckBox Content="Symbols" IsChecked="{Binding AllowSymbols}" FontSize="12" />
+                        <CheckBox Content="No Ambiguous" IsChecked="{Binding ExcludeAmbiguous}" FontSize="12" />
+                    </WrapPanel>
+
+                    <TextBox Text="{Binding AllowedSymbols}" FontFamily="Consolas, monospace" PlaceholderText="Allowed symbols" />
+                    <Button Content="Apply Rules &amp; Regenerate" Command="{Binding RegenerateCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+
+                    <Separator />
+
+                    <TextBox Text="{Binding ManualTitle}" PlaceholderText="App / Entry Title" />
+                    <TextBox Text="{Binding ManualUsername}" PlaceholderText="Username / Email" />
+                    <TextBox Text="{Binding ManualPassword}" FontFamily="Consolas, monospace" PlaceholderText="Password to save" />
+
+                    <Button Content="Save Entry to Vault" Command="{Binding SaveManualEntryCommand}" FontWeight="SemiBold" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <Border IsVisible="{Binding HasError}" Padding="8" CornerRadius="6" Background="#26DC2626" BorderBrush="#DC2626" BorderThickness="1">
+                <TextBlock Text="{Binding ErrorText}" Foreground="#EF4444" FontSize="12" TextWrapping="Wrap" />
+            </Border>
+
+            <TextBlock Text="{Binding StatusText}" FontSize="12" Opacity="0.8" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</Window>

@@ -1,0 +1,55 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <FontFamily x:Key="DotMatrixFont">Consolas, Cascadia Mono, Courier New, monospace</FontFamily>
+    <FontFamily x:Key="MonoFont">Consolas, Cascadia Mono, Courier New, monospace</FontFamily>
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="WindowGlassColor">#D9080B0A</Color>
+            <Color x:Key="CardSurfaceColor">#BA121614</Color>
+            <Color x:Key="AccentJadeColor">#00C875</Color>
+
+            <SolidColorBrush x:Key="WindowGlassBrush" Color="#D9080B0A" />
+            <SolidColorBrush x:Key="SidebarGlassBrush" Color="#CC0A0E0C" />
+            <SolidColorBrush x:Key="CardSurfaceBrush" Color="#BA121614" />
+            <SolidColorBrush x:Key="CardSubtleSurfaceBrush" Color="#7A161B18" />
+            <SolidColorBrush x:Key="CardBorderBrush" Color="#24FFFFFF" />
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F4F7F5" />
+            <SolidColorBrush x:Key="TextMutedBrush" Color="#8A948E" />
+            <SolidColorBrush x:Key="AccentJadeBrush" Color="#00C875" />
+            <SolidColorBrush x:Key="AccentJadeHoverBrush" Color="#19E08B" />
+            <SolidColorBrush x:Key="AccentJadeForegroundBrush" Color="#04140D" />
+            <SolidColorBrush x:Key="AccentGlowBrush" Color="#3300C875" />
+            <SolidColorBrush x:Key="InputBackgroundBrush" Color="#990C100E" />
+            <SolidColorBrush x:Key="InputBorderBrush" Color="#2EFFFFFF" />
+            <SolidColorBrush x:Key="DangerBrush" Color="#EF4444" />
+            <SolidColorBrush x:Key="DangerTintBrush" Color="#24EF4444" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#F59E0B" />
+            <SolidColorBrush x:Key="WarningTintBrush" Color="#24F59E0B" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="WindowGlassColor">#D9F2F5F3</Color>
+            <Color x:Key="CardSurfaceColor">#CCFFFFFF</Color>
+            <Color x:Key="AccentJadeColor">#00995A</Color>
+
+            <SolidColorBrush x:Key="WindowGlassBrush" Color="#D9F2F5F3" />
+            <SolidColorBrush x:Key="SidebarGlassBrush" Color="#CCE7ECE9" />
+            <SolidColorBrush x:Key="CardSurfaceBrush" Color="#CCFFFFFF" />
+            <SolidColorBrush x:Key="CardSubtleSurfaceBrush" Color="#99F7FAF8" />
+            <SolidColorBrush x:Key="CardBorderBrush" Color="#1C000000" />
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F1412" />
+            <SolidColorBrush x:Key="TextMutedBrush" Color="#57635C" />
+            <SolidColorBrush x:Key="AccentJadeBrush" Color="#00995A" />
+            <SolidColorBrush x:Key="AccentJadeHoverBrush" Color="#00B36B" />
+            <SolidColorBrush x:Key="AccentJadeForegroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="AccentGlowBrush" Color="#2400995A" />
+            <SolidColorBrush x:Key="InputBackgroundBrush" Color="#D9FFFFFF" />
+            <SolidColorBrush x:Key="InputBorderBrush" Color="#26000000" />
+            <SolidColorBrush x:Key="DangerBrush" Color="#DC2626" />
+            <SolidColorBrush x:Key="DangerTintBrush" Color="#1ADC2626" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#D97706" />
+            <SolidColorBrush x:Key="WarningTintBrush" Color="#1AD97706" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

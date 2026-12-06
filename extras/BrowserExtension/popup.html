@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>passX</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <strong>passX</strong>
+      <span id="vault-status" class="pill pill-muted">Connecting...</span>
+    </div>
+    <button id="toggle-manual-btn" class="btn-secondary" type="button">Manual Rules / Entry</button>
+  </header>
+
+  <main>
+    <div id="status-banner" class="banner hidden">
+      <span id="status-banner-text"></span>
+      <button id="retry-btn" class="btn-secondary hidden" type="button" style="margin-left:8px;">Retry</button>
+    </div>
+
+    <section id="pending-save-card" class="card card-accent hidden">
+      <div class="card-title">Save Submitted Credentials?</div>
+      <p id="pending-save-summary" class="muted"></p>
+      <div class="row">
+        <button id="save-pending-btn" class="btn-primary" type="button">Save to passX</button>
+        <button id="dismiss-pending-btn" class="btn-secondary" type="button">Dismiss</button>
+      </div>
+    </section>
+
+    <section id="matches-section" class="card hidden">
+      <div class="card-title">Saved Logins for This Site</div>
+      <div id="matches-list" class="stack"></div>
+    </section>
+
+    <section id="auto-section" class="card">
+      <div class="row-between">
+        <span class="card-title">Password Suggestions</span>
+        <span id="confidence-pill" class="pill pill-muted">--</span>
+      </div>
+      <div id="detected-rules" class="rules-list"></div>
+      <div id="rule-warnings" class="warn-box hidden"></div>
+      <div id="suggestions-list" class="stack"></div>
+      <button id="regen-auto-btn" class="btn-secondary full-width" type="button">Regenerate Password</button>
+    </section>
+
+    <section id="manual-section" class="card hidden">
+      <div class="card-title">Manual Rules &amp; Credential Entry</div>
+
+      <div class="grid-2">
+        <label>Min Length <input id="m-min" type="number" min="1" max="128" value="16" /></label>
+        <label>Max Length <input id="m-max" type="number" min="1" max="128" value="24" /></label>
+      </div>
+
+      <div class="checks">
+        <label><input id="m-upper" type="checkbox" checked /> Upper</label>
+        <label><input id="m-lower" type="checkbox" checked /> Lower</label>
+        <label><input id="m-digit" type="checkbox" checked /> Digits</label>
+        <label><input id="m-symbol" type="checkbox" checked /> Symbols</label>
+        <label><input id="m-ambig" type="checkbox" /> No Ambiguous</label>
+      </div>
+
+      <label>Allowed Symbols <input id="m-symbols" type="text" value="!@#$%^&amp;*()-_=+[]{};:,.&lt;&gt;?/" /></label>
+      <button id="gen-manual-btn" class="btn-secondary full-width" type="button">Generate with Manual Rules</button>
+
+      <hr />
+
+      <div class="card-title">Save / Update Vault Entry</div>
+      <label>Title <input id="s-title" type="text" placeholder="e.g. GitHub" /></label>
+      <label>URL <input id="s-url" type="text" placeholder="https://..." /></label>
+      <label>Username / Email <input id="s-user" type="text" placeholder="user@example.com" /></label>
+      <label>Password <input id="s-pass" type="text" placeholder="Password to save" /></label>
+      <button id="save-manual-btn" class="btn-primary full-width" type="button">Save to passX Vault</button>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

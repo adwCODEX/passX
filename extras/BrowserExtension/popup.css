@@ -1,0 +1,182 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 370px;
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  background: #12151c;
+  color: #e5e7eb;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #1a1f29;
+  border-bottom: 1px solid #2b3242;
+}
+
+main {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  background: #1a1f29;
+  border: 1px solid #2b3242;
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-accent {
+  border-color: #2563eb;
+  background: #172554;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.row, .row-between {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.row-between {
+  justify-content: space-between;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.checks label {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+input[type="text"], input[type="number"] {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #374151;
+  background: #0f131a;
+  color: #f9fafb;
+  font-size: 12px;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: #2b3242;
+  color: #e5e7eb;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pill-ok { background: #14532d; color: #86efac; }
+.pill-warn { background: #713f12; color: #fde047; }
+.pill-err { background: #7f1d1d; color: #fca5a5; }
+.pill-muted { background: #334155; color: #cbd5e1; }
+
+.suggestion-row {
+  background: #0f131a;
+  border: 1px solid #2b3242;
+  border-radius: 6px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pw-mono {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.rules-list {
+  font-size: 11px;
+  color: #93c5fd;
+}
+
+.warn-box, .banner {
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: #422006;
+  border: 1px solid #ca8a04;
+  color: #fde68a;
+}
+
+.muted {
+  margin: 0;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #2b3242;
+  margin: 4px 0;
+}

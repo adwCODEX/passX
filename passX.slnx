@@ -1,0 +1,12 @@
+﻿<Solution>
+  <Project Path="src/Core/passX.Core.csproj" />
+  <Project Path="src/UI/passX.csproj" />
+  <Project Path="src/Desktop/passX.Desktop.csproj" />
+  <Project Path="tests/passX.Tests/passX.Tests.csproj" />
+  <Project Path="mobile/passX.Android/passX.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="mobile/passX.iOS/passX.iOS.csproj">
+    <Deploy />
+  </Project>
+</Solution>

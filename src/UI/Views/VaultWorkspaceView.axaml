@@ -1,0 +1,764 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:passX.ViewModels"
+             xmlns:svc="using:passX.Services"
+             xmlns:views="using:passX.Views"
+             mc:Ignorable="d" d:DesignWidth="1120" d:DesignHeight="720"
+             x:Class="passX.Views.VaultWorkspaceView"
+             x:DataType="vm:VaultWorkspaceViewModel">
+    <UserControl.Styles>
+        <Style Selector="ToggleButton.condition-pill">
+            <Setter Property="Background" Value="{DynamicResource CardSubtleSurfaceBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="ToggleButton.condition-pill:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource AccentGlowBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentJadeBrush}" />
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <Grid ColumnDefinitions="Auto,*">
+            <Border Grid.Column="0"
+                    Width="226"
+                    IsVisible="{Binding IsWideLayout}"
+                    Background="{DynamicResource SidebarGlassBrush}"
+                    BorderBrush="{DynamicResource CardBorderBrush}"
+                    BorderThickness="0,0,1,0"
+                    Padding="14,12,14,16">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="18">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="6,0,0,4">
+                        <Border Width="28" Height="28" CornerRadius="8"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="1"
+                                ClipToBounds="True">
+                            <Image Source="avares://passX/Assets/main-logo.png"
+                                   Width="26" Height="26"
+                                   Stretch="UniformToFill"
+                                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+                        </Border>
+                        <TextBlock Text="passX"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <Ellipse Width="7"
+                                 Height="7"
+                                 Fill="{DynamicResource AccentJadeBrush}"
+                                 VerticalAlignment="Center"
+                                 Margin="-2,3,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Spacing="6">
+                        <Grid ColumnDefinitions="6,*" ColumnSpacing="6">
+                            <Border Grid.Column="0" Width="4" Height="22" CornerRadius="2"
+                                    Background="{DynamicResource AccentJadeBrush}"
+                                    IsVisible="{Binding IsVaultTabActive}"
+                                    VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Command="{Binding SelectTabCommand}"
+                                    CommandParameter="{x:Static vm:WorkspaceTab.Vault}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Left"
+                                    CornerRadius="20"
+                                    Padding="12,9"
+                                    BorderThickness="1"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent">
+                                <Grid>
+                                    <Border CornerRadius="20" Margin="-12,-9" Padding="12,9"
+                                            IsVisible="{Binding IsVaultTabActive}"
+                                            Background="{DynamicResource AccentGlowBrush}"
+                                            BorderBrush="{DynamicResource AccentJadeBrush}"
+                                            BorderThickness="1" />
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Path Classes="passx-icon" Data="{StaticResource IconVaultGeometry}" Width="17" Height="17" />
+                                        <TextBlock Text="Vault" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="6,*" ColumnSpacing="6">
+                            <Border Grid.Column="0" Width="4" Height="22" CornerRadius="2"
+                                    Background="{DynamicResource AccentJadeBrush}"
+                                    IsVisible="{Binding IsSuggesterTabActive}"
+                                    VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Command="{Binding SelectTabCommand}"
+                                    CommandParameter="{x:Static vm:WorkspaceTab.Suggester}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Left"
+                                    CornerRadius="20"
+                                    Padding="12,9"
+                                    BorderThickness="1"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent">
+                                <Grid>
+                                    <Border CornerRadius="20" Margin="-12,-9" Padding="12,9"
+                                            IsVisible="{Binding IsSuggesterTabActive}"
+                                            Background="{DynamicResource AccentGlowBrush}"
+                                            BorderBrush="{DynamicResource AccentJadeBrush}"
+                                            BorderThickness="1" />
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Path Classes="passx-icon" Data="{StaticResource IconSuggesterGeometry}" Width="17" Height="17" />
+                                        <TextBlock Text="Suggester" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="6,*" ColumnSpacing="6">
+                            <Border Grid.Column="0" Width="4" Height="22" CornerRadius="2"
+                                    Background="{DynamicResource AccentJadeBrush}"
+                                    IsVisible="{Binding IsAutofillTabActive}"
+                                    VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Command="{Binding SelectTabCommand}"
+                                    CommandParameter="{x:Static vm:WorkspaceTab.Autofill}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Left"
+                                    CornerRadius="20"
+                                    Padding="12,9"
+                                    BorderThickness="1"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent">
+                                <Grid>
+                                    <Border CornerRadius="20" Margin="-12,-9" Padding="12,9"
+                                            IsVisible="{Binding IsAutofillTabActive}"
+                                            Background="{DynamicResource AccentGlowBrush}"
+                                            BorderBrush="{DynamicResource AccentJadeBrush}"
+                                            BorderThickness="1" />
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Path Classes="passx-icon" Data="{StaticResource IconAutofillGeometry}" Width="17" Height="17" />
+                                        <TextBlock Text="Autofill" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="6,*" ColumnSpacing="6">
+                            <Border Grid.Column="0" Width="4" Height="22" CornerRadius="2"
+                                    Background="{DynamicResource AccentJadeBrush}"
+                                    IsVisible="{Binding IsSettingsTabActive}"
+                                    VerticalAlignment="Center" />
+                            <Button Grid.Column="1"
+                                    Command="{Binding SelectTabCommand}"
+                                    CommandParameter="{x:Static vm:WorkspaceTab.Settings}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Left"
+                                    CornerRadius="20"
+                                    Padding="12,9"
+                                    BorderThickness="1"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent">
+                                <Grid>
+                                    <Border CornerRadius="20" Margin="-12,-9" Padding="12,9"
+                                            IsVisible="{Binding IsSettingsTabActive}"
+                                            Background="{DynamicResource AccentGlowBrush}"
+                                            BorderBrush="{DynamicResource AccentJadeBrush}"
+                                            BorderThickness="1" />
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <Path Classes="passx-icon" Data="{StaticResource IconSettingsGeometry}" Width="17" Height="17" />
+                                        <TextBlock Text="Settings" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Spacing="8">
+                        <TextBlock Text="{Binding AutoLockCountdownText}"
+                                   FontFamily="{DynamicResource MonoFont}"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMutedBrush}"
+                                   HorizontalAlignment="Center" />
+                        <Button Classes="glass-ghost"
+                                Command="{Binding LockVaultCommand}"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Path Classes="passx-icon" Data="{StaticResource IconLockGeometry}" Width="15" Height="15" />
+                                <TextBlock Text="Lock Vault" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto,Auto" Margin="16,10,16,10" RowSpacing="10">
+                <Grid Grid.Row="0" IsVisible="{Binding IsCompactLayout}" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Border Width="26" Height="26" CornerRadius="7" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" ClipToBounds="True">
+                            <Image Source="avares://passX/Assets/main-logo.png" Width="24" Height="24" Stretch="UniformToFill" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                        </Border>
+                        <TextBlock Text="passX" FontSize="19" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding AutoLockCountdownText}" FontFamily="{DynamicResource MonoFont}" FontSize="11"
+                               Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                    <Button Grid.Column="2" Classes="icon-circle" Command="{Binding LockVaultCommand}" ToolTip.Tip="Lock Vault">
+                        <Path Classes="passx-icon" Data="{StaticResource IconLockGeometry}" Width="15" Height="15" />
+                    </Button>
+                </Grid>
+
+                <Grid Grid.Row="1" IsVisible="{Binding IsVaultTabActive}" RowDefinitions="Auto,*" RowSpacing="14">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Border Grid.Column="0" Classes="glass-card" Padding="14,12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Vault Entries" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Classes="hero-metric" FontSize="{Binding MetricFontSize}" Text="{Binding VaultEntryCount}" />
+                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentJadeBrush}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Classes="glass-card" Padding="14,12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Security Score" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Classes="hero-metric" FontSize="{Binding MetricFontSize}" Text="{Binding SecurityScore}" />
+                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentJadeBrush}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Classes="glass-card" Padding="14,12">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Avg. Strength" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Classes="hero-metric" FontSize="{Binding MetricFontSize}" Text="{Binding HeroBitsEntropy}" />
+                                    <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentJadeBrush}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                        <UniformGrid Columns="{Binding VaultGridColumns}">
+                            <Border Classes="glass-card" Margin="0,0,8,8">
+                            <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12">
+                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Grid.Column="0"
+                                               Text="Saved Passwords"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               VerticalAlignment="Center" />
+                                    <Button Grid.Column="1"
+                                            Classes="jade-primary"
+                                            Content="+ New Entry"
+                                            Command="{Binding OpenNewEntryEditorCommand}"
+                                            Padding="12,6"
+                                            FontSize="12" />
+                                </Grid>
+
+                                <Grid Grid.Row="1" ColumnDefinitions="*,125" ColumnSpacing="8">
+                                    <TextBox Grid.Column="0"
+                                             Classes="jade-input"
+                                             Text="{Binding SearchQuery}"
+                                             PlaceholderText="Search title, user, URL..." />
+                                    <ComboBox Grid.Column="1"
+                                              ItemsSource="{Binding Categories}"
+                                              SelectedItem="{Binding SelectedCategory}"
+                                              HorizontalAlignment="Stretch" />
+                                </Grid>
+
+                                <Grid Grid.Row="2">
+                                    <TextBlock IsVisible="{Binding HasNoEntries}"
+                                               Text="No saved entries yet. Click + New Entry or use the Suggester."
+                                               Classes="muted-label"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               TextWrapping="Wrap" />
+
+                                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                        
+                                        <ItemsControl ItemsSource="{Binding FilteredEntryItems}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:VaultEntryItemViewModel">
+                                                    <Border Classes="glass-subcard" Margin="0,0,0,8" Padding="12,10">
+                                                        <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="10">
+                                                            <Border Grid.Column="0"
+                                                                    Width="36" Height="36"
+                                                                    CornerRadius="18"
+                                                                    Background="{DynamicResource AccentGlowBrush}"
+                                                                    BorderBrush="{DynamicResource AccentJadeBrush}"
+                                                                    BorderThickness="1">
+                                                                <TextBlock Text="{Binding DisplayInitial}"
+                                                                           FontWeight="Bold"
+                                                                           FontSize="14"
+                                                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                                                           HorizontalAlignment="Center"
+                                                                           VerticalAlignment="Center" />
+                                                            </Border>
+
+                                                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                                    <TextBlock Text="{Binding Title}"
+                                                                               FontWeight="SemiBold"
+                                                                               FontSize="13"
+                                                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                                                               TextTrimming="CharacterEllipsis" />
+                                                                    <TextBlock Text="{Binding Category}"
+                                                                               FontSize="11"
+                                                                               Foreground="{DynamicResource TextMutedBrush}"
+                                                                               VerticalAlignment="Center" />
+                                                                </StackPanel>
+                                                                <TextBlock Text="{Binding DisplayedPassword}"
+                                                                           Classes="mono-secret"
+                                                                           FontSize="12"
+                                                                           Opacity="0.8"
+                                                                           TextTrimming="CharacterEllipsis" />
+                                                            </StackPanel>
+
+                                                            <Button Grid.Column="2"
+                                                                    Classes="icon-circle"
+                                                                    Command="{Binding EditEntryCommand}"
+                                                                    ToolTip.Tip="Edit Entry">
+                                                                <Path Classes="passx-icon" Data="{StaticResource IconKeyGeometry}" Width="15" Height="15" />
+                                                            </Button>
+
+                                                            <Button Grid.Column="3"
+                                                                    Classes="icon-circle"
+                                                                    Command="{Binding CopyPasswordCommand}"
+                                                                    ToolTip.Tip="Copy Password (30s auto-clear)">
+                                                                <Path Classes="passx-icon" Data="{StaticResource IconCopyGeometry}" Width="15" Height="15" />
+                                                            </Button>
+
+                                                            <Button Grid.Column="4"
+                                                                    Classes="icon-circle"
+                                                                    Command="{Binding ToggleRevealCommand}"
+                                                                    ToolTip.Tip="Reveal / Hide Password">
+                                                                <Grid>
+                                                                    <Path Classes="passx-icon" IsVisible="{Binding !IsRevealed}" Data="{StaticResource IconEyeGeometry}" Width="15" Height="15" />
+                                                                    <Path Classes="passx-icon-jade" IsVisible="{Binding IsRevealed}" Data="{StaticResource IconEyeOffGeometry}" Width="15" Height="15" />
+                                                                </Grid>
+                                                            </Button>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <Border Classes="glass-card" Margin="8,0,0,8">
+                            <Grid RowDefinitions="Auto,*,Auto" RowSpacing="14">
+                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0"
+                                               Text="Condition-Based Password Suggester"
+                                               FontSize="16"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               VerticalAlignment="Center" />
+                                    <Button Grid.Column="1"
+                                            Classes="glass-ghost"
+                                            Content="Advanced"
+                                            Command="{Binding SelectTabCommand}"
+                                            CommandParameter="{x:Static vm:WorkspaceTab.Suggester}"
+                                            Padding="10,4"
+                                            FontSize="11" />
+                                </Grid>
+
+                                <StackPanel Grid.Row="1" Spacing="14" VerticalAlignment="Center">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="Live suggested password" Classes="muted-label" />
+                                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                            <SelectableTextBlock Grid.Column="0"
+                                                                 Text="{Binding Suggester.LivePassword}"
+                                                                 Classes="mono-secret"
+                                                                 FontSize="19"
+                                                                 FontWeight="SemiBold"
+                                                                 TextWrapping="Wrap"
+                                                                 VerticalAlignment="Center" />
+                                            <Button Grid.Column="1"
+                                                    Classes="icon-circle"
+                                                    Command="{Binding CopyLiveSuggestedCommand}"
+                                                    ToolTip.Tip="Copy Suggested Password">
+                                                <Path Classes="passx-icon" Data="{StaticResource IconCopyGeometry}" Width="15" Height="15" />
+                                            </Button>
+                                            <Button Grid.Column="2"
+                                                    Classes="icon-circle"
+                                                    Command="{Binding Suggester.GenerateCommand}"
+                                                    ToolTip.Tip="Regenerate">
+                                                <Path Classes="passx-icon-jade" Data="{StaticResource IconSuggesterGeometry}" Width="15" Height="15" />
+                                            </Button>
+                                        </Grid>
+
+                                        <Grid ColumnDefinitions="*,*,*,*,*,*" ColumnSpacing="6" Margin="0,4,0,0">
+                                            <Border Grid.Column="0" Height="6" CornerRadius="3" Background="{DynamicResource CardBorderBrush}" />
+                                            <Border Grid.Column="0" Height="6" CornerRadius="3" Background="{DynamicResource AccentJadeBrush}" IsVisible="{Binding Suggester.IsSeg1Active}" />
+
+                                            <Border Grid.Column="1" Height="6" CornerRadius="3" Background="{DynamicResource CardBorderBrush}" />
+                                            <Border Grid.Column="1" Height="6" CornerRadius="3" Background="{DynamicResource AccentJadeBrush}" IsVisible="{Binding Suggester.IsSeg2Active}" />
+
+                                            <Border Grid.Column="2" Height="6" CornerRadius="3" Background="{DynamicResource CardBorderBrush}" />
+                                            <Border Grid.Column="2" Height="6" CornerRadius="3" Background="{DynamicResource AccentJadeBrush}" IsVisible="{Binding Suggester.IsSeg3Active}" />
+
+                                            <Border Grid.Column="3" Height="6" CornerRadius="3" Background="{DynamicResource CardBorderBrush}" />
+                                            <Border Grid.Column="3" Height="6" CornerRadius="3" Background="{DynamicResource AccentJadeBrush}" IsVisible="{Binding Suggester.IsSeg4Active}" />
+
+                                            <Border Grid.Column="4" Height="6" CornerRadius="3" Background="{DynamicResource CardBorderBrush}" />
+                                            <Border Grid.Column="4" Height="6" CornerRadius="3" Background="{DynamicResource AccentJadeBrush}" IsVisible="{Binding Suggester.IsSeg5Active}" />
+
+                                            <Border Grid.Column="5" Height="6" CornerRadius="3" Background="{DynamicResource CardBorderBrush}" />
+                                            <Border Grid.Column="5" Height="6" CornerRadius="3" Background="{DynamicResource AccentJadeBrush}" IsVisible="{Binding Suggester.IsSeg6Active}" />
+                                        </Grid>
+
+                                        <TextBlock Text="{Binding Suggester.LiveBadgeText}"
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource AccentJadeBrush}"
+                                                   FontWeight="SemiBold" />
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="8">
+                                        <TextBlock Text="Conditions" Classes="muted-label" />
+                                        <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+                                            <ToggleButton Classes="condition-pill"
+                                                          Content="A-Z"
+                                                          IsChecked="{Binding Suggester.AllowUppercase}" />
+                                            <ToggleButton Classes="condition-pill"
+                                                          Content="0-9"
+                                                          IsChecked="{Binding Suggester.AllowDigits}" />
+                                            <ToggleButton Classes="condition-pill"
+                                                          Content="Symbols"
+                                                          IsChecked="{Binding Suggester.AllowSymbols}" />
+                                            <ToggleButton Classes="condition-pill"
+                                                          Content="No Ambiguous"
+                                                          IsChecked="{Binding Suggester.ExcludeAmbiguous}" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                    <Border Grid.Column="0"
+                                            Background="{DynamicResource AccentJadeBrush}"
+                                            CornerRadius="14"
+                                            Padding="12,5"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="Smart Policy"
+                                                   Foreground="{DynamicResource AccentJadeForegroundBrush}"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold" />
+                                    </Border>
+
+                                    <Button Grid.Column="1"
+                                            Classes="jade-primary"
+                                            Content="Use Password"
+                                            Command="{Binding Suggester.UseLivePasswordCommand}"
+                                            HorizontalAlignment="Right"
+                                            Padding="14,7"
+                                            FontSize="12" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        </UniformGrid>
+                    </ScrollViewer>
+                </Grid>
+
+                <Border Grid.Row="1" IsVisible="{Binding IsSuggesterTabActive}" Classes="glass-card">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="12">
+                        <TextBlock Grid.Row="0" Text="Password &amp; Passphrase Generator"
+                                   FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <views:PasswordSuggesterView Grid.Row="1" DataContext="{Binding Suggester}" />
+                    </Grid>
+                </Border>
+
+                <ScrollViewer Grid.Row="1" IsVisible="{Binding IsAutofillTabActive}">
+                    <StackPanel Spacing="14" MaxWidth="720">
+                        <Border Classes="glass-card">
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Path Classes="passx-icon-jade" Data="{StaticResource IconShieldGeometry}" />
+                                    <TextBlock Text="Quick Assist (Ctrl + Shift + P)" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                                <TextBlock Text="Press Ctrl + Shift + P inside any Windows app to generate, copy, or fill a password into your active window."
+                                           TextWrapping="Wrap" Classes="muted-label" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="glass-card">
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Path Classes="passx-icon-jade" Data="{StaticResource IconAutofillGeometry}" />
+                                    <TextBlock Text="Browser Autofill" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                                <TextBlock Text="While your vault is unlocked, passX automatically connects with the local passX browser extension to fill logins and save new accounts."
+                                           TextWrapping="Wrap" Classes="muted-label" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <ScrollViewer Grid.Row="1" IsVisible="{Binding IsSettingsTabActive}">
+                    <StackPanel Spacing="14" MaxWidth="720">
+                        <Border Classes="glass-card">
+                            <StackPanel Spacing="12">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Path Classes="passx-icon-jade" Data="{StaticResource IconThemeSwitchGeometry}" />
+                                    <TextBlock Text="Appearance" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                                <TextBlock Text="Follow your Windows theme automatically or switch between Dark and Light."
+                                           TextWrapping="Wrap" Classes="muted-label" />
+
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <ToggleButton Classes="condition-pill"
+                                                  Content="System"
+                                                  IsChecked="{Binding IsSystemTheme, Mode=OneWay}"
+                                                  Command="{Binding SetThemeModeCommand}"
+                                                  CommandParameter="{x:Static svc:AppThemeMode.System}" />
+                                    <ToggleButton Classes="condition-pill"
+                                                  Content="Dark"
+                                                  IsChecked="{Binding IsDarkTheme, Mode=OneWay}"
+                                                  Command="{Binding SetThemeModeCommand}"
+                                                  CommandParameter="{x:Static svc:AppThemeMode.Dark}" />
+                                    <ToggleButton Classes="condition-pill"
+                                                  Content="Light"
+                                                  IsChecked="{Binding IsLightTheme, Mode=OneWay}"
+                                                  Command="{Binding SetThemeModeCommand}"
+                                                  CommandParameter="{x:Static svc:AppThemeMode.Light}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="glass-card">
+                            <StackPanel Spacing="12">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Path Classes="passx-icon-jade" Data="{StaticResource IconVaultGeometry}" />
+                                    <TextBlock Text="Vault Management" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                                <TextBlock Text="{Binding VaultPathDisplay, StringFormat='Vault location: {0}'}"
+                                           Classes="muted-label" TextTrimming="CharacterEllipsis" />
+
+                                <WrapPanel Orientation="Horizontal" ItemSpacing="10" LineSpacing="10">
+                                    <Button Classes="jade-primary"
+                                            Content="Export Backup..."
+                                            Command="{Binding ExportVaultCommand}"
+                                            IsEnabled="{Binding !IsBusy}" />
+                                    <Button Classes="glass-ghost"
+                                            Content="Import Backup..."
+                                            Command="{Binding BeginImportVaultCommand}"
+                                            IsEnabled="{Binding !IsBusy}" />
+                                    <Button Classes="glass-ghost"
+                                            Content="Switch Vault..."
+                                            Command="{Binding SwitchVaultCommand}"
+                                            IsEnabled="{Binding !IsBusy}" />
+                                    <Button Classes="glass-ghost"
+                                            Content="New Vault..."
+                                            Command="{Binding CreateAnotherVaultCommand}"
+                                            IsEnabled="{Binding !IsBusy}" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="glass-card">
+                            <StackPanel Spacing="12">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Path Classes="passx-icon-jade" Data="{StaticResource IconAutofillGeometry}" />
+                                    <TextBlock Text="Background &amp; Tray" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                                <TextBlock Text="Keep passX running quietly in the Windows system tray when closed so browser autofill and Ctrl + Shift + P stay ready."
+                                           TextWrapping="Wrap" Classes="muted-label" />
+
+                                <CheckBox Content="Keep running in system tray when window is closed"
+                                          IsChecked="{Binding KeepInTrayOnClose}" />
+                                <CheckBox Content="Start passX minimized in tray when Windows signs in"
+                                          IsVisible="{Binding IsStartupToggleSupported}"
+                                          IsChecked="{Binding StartWithWindows}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="glass-card">
+                            <StackPanel Spacing="12">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <Path Classes="passx-icon-jade" Data="{StaticResource IconLockGeometry}" />
+                                    <TextBlock Text="Auto-Lock" FontSize="16" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                </StackPanel>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                        <TextBlock Text="Lock after inactivity (minutes):" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                                        <ComboBox ItemsSource="{Binding AutoLockMinuteOptions}"
+                                                  SelectedItem="{Binding SelectedAutoLockMinutes}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Classes="glass-ghost" Content="Lock Now" Command="{Binding LockVaultCommand}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding StatusMessage}"
+                               Classes="muted-label"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+
+                    <Border Grid.Column="1"
+                            IsVisible="{Binding IsClipboardCountdownActive}"
+                            Padding="10,4"
+                            CornerRadius="14"
+                            Background="{DynamicResource AccentGlowBrush}"
+                            BorderBrush="{DynamicResource AccentJadeBrush}"
+                            BorderThickness="1">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{Binding ClipboardCountdownText}"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       VerticalAlignment="Center" />
+                            <Button Classes="glass-ghost"
+                                    Content="Clear"
+                                    Command="{Binding ClearClipboardNowCommand}"
+                                    Padding="8,2"
+                                    FontSize="11" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <Border Grid.Row="3"
+                        IsVisible="{Binding IsCompactLayout}"
+                        Classes="glass-subcard"
+                        Padding="6">
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="4">
+                        <Button Grid.Column="0" Classes="glass-ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Padding="6,8" Command="{Binding SelectTabCommand}" CommandParameter="{x:Static vm:WorkspaceTab.Vault}">
+                            <StackPanel Spacing="3" HorizontalAlignment="Center">
+                                <Path Classes="passx-icon" Data="{StaticResource IconVaultGeometry}" Width="16" Height="16" HorizontalAlignment="Center" />
+                                <TextBlock Text="Vault" FontSize="10" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="1" Classes="glass-ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Padding="6,8" Command="{Binding SelectTabCommand}" CommandParameter="{x:Static vm:WorkspaceTab.Suggester}">
+                            <StackPanel Spacing="3" HorizontalAlignment="Center">
+                                <Path Classes="passx-icon" Data="{StaticResource IconSuggesterGeometry}" Width="16" Height="16" HorizontalAlignment="Center" />
+                                <TextBlock Text="Suggester" FontSize="10" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="2" Classes="glass-ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Padding="6,8" Command="{Binding SelectTabCommand}" CommandParameter="{x:Static vm:WorkspaceTab.Autofill}">
+                            <StackPanel Spacing="3" HorizontalAlignment="Center">
+                                <Path Classes="passx-icon" Data="{StaticResource IconAutofillGeometry}" Width="16" Height="16" HorizontalAlignment="Center" />
+                                <TextBlock Text="Autofill" FontSize="10" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="3" Classes="glass-ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                Padding="6,8" Command="{Binding SelectTabCommand}" CommandParameter="{x:Static vm:WorkspaceTab.Settings}">
+                            <StackPanel Spacing="3" HorizontalAlignment="Center">
+                                <Path Classes="passx-icon" Data="{StaticResource IconSettingsGeometry}" Width="16" Height="16" HorizontalAlignment="Center" />
+                                <TextBlock Text="Settings" FontSize="10" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <Border IsVisible="{Binding IsEditorOpen}" Background="#A6000000" Padding="16">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <Border Classes="glass-card"
+                    MaxWidth="480"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    BoxShadow="0 20 50 0 #80000000">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="{Binding EditorHeader}" FontSize="18" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Classes="glass-ghost" Content="Close" Command="{Binding CloseEditorCommand}" />
+                    </Grid>
+
+                    <TextBox Classes="jade-input" Text="{Binding EditTitle}" PlaceholderText="Title (e.g. GitHub)" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <TextBox Grid.Column="0" Classes="jade-input" Text="{Binding EditUsername}" PlaceholderText="Username / Email" />
+                        <TextBox Grid.Column="1" Classes="jade-input" Text="{Binding EditCategory}" PlaceholderText="Category" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="6">
+                        <TextBox Grid.Column="0" Classes="jade-input" Text="{Binding EditPassword}"
+                                 PasswordChar="{Binding PasswordMaskChar}"
+                                 FontFamily="{DynamicResource MonoFont}"
+                                 PlaceholderText="Password" />
+                        <Button Grid.Column="1" Classes="icon-circle" Command="{Binding ToggleRevealPasswordCommand}" ToolTip.Tip="Show / Hide">
+                            <Grid>
+                                <Path Classes="passx-icon" IsVisible="{Binding !IsPasswordRevealed}" Data="{StaticResource IconEyeGeometry}" Width="15" Height="15" />
+                                <Path Classes="passx-icon-jade" IsVisible="{Binding IsPasswordRevealed}" Data="{StaticResource IconEyeOffGeometry}" Width="15" Height="15" />
+                            </Grid>
+                        </Button>
+                        <Button Grid.Column="2" Classes="icon-circle" Command="{Binding CopyPasswordCommand}" ToolTip.Tip="Copy">
+                            <Path Classes="passx-icon" Data="{StaticResource IconCopyGeometry}" Width="15" Height="15" />
+                        </Button>
+                        <Button Grid.Column="3" Classes="glass-ghost" Content="Suggest" Command="{Binding SelectTabCommand}" CommandParameter="{x:Static vm:WorkspaceTab.Suggester}" />
+                    </Grid>
+
+                    <TextBox Classes="jade-input" Text="{Binding EditUrl}" PlaceholderText="URL (https://...)" />
+                    <TextBox Classes="jade-input" Text="{Binding EditNotes}" AcceptsReturn="True" TextWrapping="Wrap" Height="76" PlaceholderText="Notes" />
+
+                    <Border IsVisible="{Binding HasError}" Padding="8" CornerRadius="8"
+                            Background="{DynamicResource DangerTintBrush}" BorderBrush="{DynamicResource DangerBrush}" BorderThickness="1">
+                        <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Button Grid.Column="0" Classes="glass-ghost" Content="Delete"
+                                Command="{Binding DeleteEntryCommand}" IsVisible="{Binding CanDeleteSelected}"
+                                Foreground="{DynamicResource DangerBrush}" HorizontalAlignment="Left" />
+                        <Button Grid.Column="1" Classes="jade-primary" Content="Save Entry" Command="{Binding SaveEntryCommand}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+            </ScrollViewer>
+        </Border>
+
+        <Border IsVisible="{Binding IsImportDialogOpen}" Background="#A6000000" Padding="16">
+            <Border Classes="glass-card"
+                    MaxWidth="440"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    BoxShadow="0 20 50 0 #80000000">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Import Vault Backup" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{Binding PendingImportFilePath}" Classes="muted-label" TextWrapping="Wrap" />
+
+                    <TextBox Classes="jade-input"
+                             Text="{Binding ImportMasterPassword}"
+                             PasswordChar="●"
+                             PlaceholderText="Backup master password" />
+
+                    <Border IsVisible="{Binding HasImportError}" Padding="10" CornerRadius="8"
+                            Background="{DynamicResource DangerTintBrush}" BorderBrush="{DynamicResource DangerBrush}" BorderThickness="1">
+                        <TextBlock Text="{Binding ImportErrorMessage}" Foreground="{DynamicResource DangerBrush}" FontSize="12" TextWrapping="Wrap" />
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                        <Button Classes="glass-ghost" Content="Cancel" Command="{Binding CancelImportVaultCommand}" IsEnabled="{Binding !IsBusy}" />
+                        <Button Classes="jade-primary" Content="Import Entries" Command="{Binding ConfirmImportVaultCommand}" IsEnabled="{Binding !IsBusy}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</UserControl>

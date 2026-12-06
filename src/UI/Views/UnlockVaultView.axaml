@@ -1,0 +1,251 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:passX.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="640"
+             x:Class="passX.Views.UnlockVaultView"
+             x:DataType="vm:UnlockVaultViewModel">
+    <Grid>
+        <Button Classes="glass-ghost"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="20,10,0,0"
+                Padding="10,7"
+                CornerRadius="18"
+                ToolTip.Tip="Switch Dark / Light Theme"
+                Command="{Binding CycleThemeCommand}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Path Classes="passx-icon"
+                      Data="{StaticResource IconThemeSwitchGeometry}"
+                      Width="15" Height="15" />
+                <TextBlock Text="Theme"
+                           FontSize="11"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </Button>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="18,52,18,24" MaxWidth="440">
+                <Border CornerRadius="24"
+                        Margin="-14"
+                        Opacity="0.65"
+                        IsHitTestVisible="False">
+                    <Border.Background>
+                        <RadialGradientBrush Center="50%,45%" GradientOrigin="50%,45%" RadiusX="65%" RadiusY="65%">
+                            <GradientStop Color="#4400C875" Offset="0" />
+                            <GradientStop Color="#0000C875" Offset="1" />
+                        </RadialGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <Border Classes="glass-card"
+                        MaxWidth="420"
+                        HorizontalAlignment="Stretch"
+                        Padding="28,26,28,24"
+                        BoxShadow="0 20 50 0 #66000000">
+                    <StackPanel Spacing="16">
+                        <Border HorizontalAlignment="Center"
+                                Width="76"
+                                Height="76"
+                                CornerRadius="20"
+                                BorderBrush="{DynamicResource CardBorderBrush}"
+                                BorderThickness="1"
+                                BoxShadow="0 8 24 0 #3300C875"
+                                ClipToBounds="True">
+                            <Image Source="avares://passX/Assets/main-logo.png"
+                                   Width="74"
+                                   Height="74"
+                                   Stretch="UniformToFill"
+                                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+                        </Border>
+
+                        <StackPanel Spacing="4" HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding HeaderTitle}"
+                                       FontSize="25"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="{Binding HeaderSubtitle}"
+                                       FontSize="12"
+                                       FontWeight="Medium"
+                                       HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource AccentJadeBrush}" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <TextBox x:Name="MasterPasswordBox"
+                                     Grid.Column="0"
+                                     Classes="jade-input"
+                                     Text="{Binding MasterPassword}"
+                                     PasswordChar="{Binding PasswordMaskChar}"
+                                     PlaceholderText="Master password" />
+                            <Button Grid.Column="1"
+                                    Classes="icon-circle"
+                                    Command="{Binding ToggleShowPasswordCommand}"
+                                    ToolTip.Tip="Show / Hide password">
+                                <Grid>
+                                    <Path Classes="passx-icon"
+                                          IsVisible="{Binding !ShowPassword}"
+                                          Data="{StaticResource IconEyeGeometry}"
+                                          Width="16" Height="16" />
+                                    <Path Classes="passx-icon-jade"
+                                          IsVisible="{Binding ShowPassword}"
+                                          Data="{StaticResource IconEyeOffGeometry}"
+                                          Width="16" Height="16" />
+                                </Grid>
+                            </Button>
+                        </Grid>
+
+                        <TextBox IsVisible="{Binding IsCreateMode}"
+                                 Classes="jade-input"
+                                 Text="{Binding ConfirmMasterPassword}"
+                                 PasswordChar="{Binding PasswordMaskChar}"
+                                 PlaceholderText="Confirm master password" />
+
+                        <StackPanel Spacing="6" IsVisible="{Binding IsCreateMode}">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Grid.Column="0"
+                                           Classes="muted-label"
+                                           Text="Password Strength" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding MasterStrengthText}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </Grid>
+                            <ProgressBar Minimum="0"
+                                         Maximum="100"
+                                         Value="{Binding MasterStrengthProgress}"
+                                         Foreground="{Binding MasterStrengthBrush}"
+                                         Height="7"
+                                         CornerRadius="4" />
+                        </StackPanel>
+
+                        <Border IsVisible="{Binding HasNotice}"
+                                Padding="10,8"
+                                CornerRadius="10"
+                                Background="{DynamicResource WarningTintBrush}"
+                                BorderBrush="{DynamicResource WarningBrush}"
+                                BorderThickness="1">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <Path Grid.Column="0"
+                                      Data="{StaticResource IconAlertGeometry}"
+                                      Stroke="{DynamicResource WarningBrush}"
+                                      StrokeThickness="1.8"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round"
+                                      Width="16" Height="16"
+                                      Stretch="Uniform"
+                                      VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding NoticeMessage}"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource WarningBrush}"
+                                           FontSize="12" />
+                            </Grid>
+                        </Border>
+
+                        <Border IsVisible="{Binding HasError}"
+                                Padding="10,8"
+                                CornerRadius="10"
+                                Background="{DynamicResource DangerTintBrush}"
+                                BorderBrush="{DynamicResource DangerBrush}"
+                                BorderThickness="1">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                <Path Grid.Column="0"
+                                      Data="{StaticResource IconAlertGeometry}"
+                                      Stroke="{DynamicResource DangerBrush}"
+                                      StrokeThickness="1.8"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round"
+                                      Width="16" Height="16"
+                                      Stretch="Uniform"
+                                      VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding ErrorMessage}"
+                                           TextWrapping="Wrap"
+                                           Foreground="{DynamicResource DangerBrush}"
+                                           FontSize="12" />
+                            </Grid>
+                        </Border>
+
+                        <Button Classes="jade-primary"
+                                Content="{Binding ActionButtonText}"
+                                Command="{Binding SubmitCommand}"
+                                IsEnabled="{Binding !IsBusy}"
+                                IsDefault="True"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center" />
+
+                        <TextBlock IsVisible="{Binding IsBusy}"
+                                   Text="{Binding BusyText}"
+                                   HorizontalAlignment="Center"
+                                   Classes="muted-label" />
+
+                        <Button IsVisible="{Binding IsCreateMode}"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Padding="4,2"
+                                HorizontalAlignment="Center"
+                                Content="Open an existing vault file"
+                                Command="{Binding OpenExistingVaultCommand}"
+                                Foreground="{DynamicResource TextMutedBrush}"
+                                FontSize="12" />
+
+                        <StackPanel IsVisible="{Binding ShowUnlockFooter}"
+                                    Orientation="Horizontal"
+                                    Spacing="12"
+                                    HorizontalAlignment="Center">
+                            <Button Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="4,2"
+                                    Content="Switch vault"
+                                    Command="{Binding OpenExistingVaultCommand}"
+                                    Foreground="{DynamicResource TextMutedBrush}"
+                                    FontSize="11" />
+                            <TextBlock Text="·"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       VerticalAlignment="Center" />
+                            <Button Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="4,2"
+                                    Content="Create new vault"
+                                    Command="{Binding CreateNewVaultFromUnlockCommand}"
+                                    Foreground="{DynamicResource TextMutedBrush}"
+                                    FontSize="11" />
+                        </StackPanel>
+
+                        <StackPanel IsVisible="{Binding IsTemporaryExistingSelection}"
+                                    Spacing="6"
+                                    HorizontalAlignment="Center">
+                            <TextBlock Text="{Binding ActiveVaultLabel}"
+                                       Classes="muted-label"
+                                       HorizontalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Center">
+                                <Button Background="Transparent"
+                                        BorderThickness="0"
+                                        Padding="4,2"
+                                        Content="← Back"
+                                        Command="{Binding BackToPreviousVaultCommand}"
+                                        Foreground="{DynamicResource TextMutedBrush}"
+                                        FontSize="12" />
+                                <TextBlock Text="·"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           VerticalAlignment="Center" />
+                                <Button Background="Transparent"
+                                        BorderThickness="0"
+                                        Padding="4,2"
+                                        Content="Choose another"
+                                        Command="{Binding OpenExistingVaultCommand}"
+                                        Foreground="{DynamicResource TextMutedBrush}"
+                                        FontSize="12" />
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

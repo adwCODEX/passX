@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "passX — Offline Password Manager",
+  "version": "1.0.0",
+  "description": "Offline password rule capture, condition-based suggestions, and vault auto-save via passX Desktop Native Messaging.",
+  "permissions": [
+    "nativeMessaging",
+    "activeTab",
+    "storage",
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "passX"
+  }
+}

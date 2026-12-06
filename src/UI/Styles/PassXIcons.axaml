@@ -1,0 +1,41 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Styles.Resources>
+        <StreamGeometry x:Key="IconVaultGeometry">M4 10.5 L12 4 L20 10.5 V19 A2 2 0 0 1 18 21 H6 A2 2 0 0 1 4 19 Z M9.5 14.5 A2.5 2.5 0 1 0 14.5 14.5</StreamGeometry>
+        <StreamGeometry x:Key="IconLockGeometry">M7 11 V7.5 A5 5 0 0 1 17 7.5 V11 M5 11 H19 A2 2 0 0 1 21 13 V19 A2 2 0 0 1 19 21 H5 A2 2 0 0 1 3 19 V13 A2 2 0 0 1 5 11 Z M12 15 A1.2 1.2 0 1 0 12 17.4 A1.2 1.2 0 1 0 12 15</StreamGeometry>
+        <StreamGeometry x:Key="IconUnlockGeometry">M7 11 V7.5 A5 5 0 0 1 16.5 5.2 M5 11 H19 A2 2 0 0 1 21 13 V19 A2 2 0 0 1 19 21 H5 A2 2 0 0 1 3 19 V13 A2 2 0 0 1 5 11 Z M12 15 A1.2 1.2 0 1 0 12 17.4 A1.2 1.2 0 1 0 12 15</StreamGeometry>
+        <StreamGeometry x:Key="IconKeyGeometry">M15 4 A4.5 4.5 0 1 1 11.2 11.3 L4 18.5 V21 H7 V18.5 H9.5 V16 H11.5 L13.1 14.4 A4.5 4.5 0 0 1 15 4 Z M16.5 7.5 A1 1 0 1 0 16.5 9.5 A1 1 0 1 0 16.5 7.5</StreamGeometry>
+        <StreamGeometry x:Key="IconShieldGeometry">M12 3 L19 6 V11.5 C19 16.2 15.9 19.9 12 21.5 C8.1 19.9 5 16.2 5 11.5 V6 L12 3 Z M9 12.2 L11.2 14.4 L15.5 10</StreamGeometry>
+        <StreamGeometry x:Key="IconSuggesterGeometry">M12 3 L14.1 8.4 L19.8 8.8 L15.3 12.4 L16.8 18 L12 14.8 L7.2 18 L8.7 12.4 L4.2 8.8 L9.9 8.4 Z</StreamGeometry>
+        <StreamGeometry x:Key="IconCopyGeometry">M9 9 H18 A2 2 0 0 1 20 11 V20 A2 2 0 0 1 18 22 H9 A2 2 0 0 1 7 20 V11 A2 2 0 0 1 9 9 Z M5 15 H4 A2 2 0 0 1 2 13 V4 A2 2 0 0 1 4 2 H13 A2 2 0 0 1 15 4 V5</StreamGeometry>
+        <StreamGeometry x:Key="IconEyeGeometry">M2 12 C4.8 7.2 8.2 5 12 5 C15.8 5 19.2 7.2 22 12 C19.2 16.8 15.8 19 12 19 C8.2 19 4.8 16.8 2 12 Z M12 9 A3 3 0 1 0 12 15 A3 3 0 1 0 12 9</StreamGeometry>
+        <StreamGeometry x:Key="IconEyeOffGeometry">M3 3 L21 21 M10.6 5.2 C11.1 5.1 11.5 5 12 5 C15.8 5 19.2 7.2 22 12 C20.8 14 19.4 15.6 17.8 16.8 M6.2 7.2 C4.5 8.4 3.1 10 2 12 C4.8 16.8 8.2 19 12 19 C13.5 19 15 18.6 16.3 17.9 M9.9 9.9 A3 3 0 0 0 14.1 14.1</StreamGeometry>
+        <StreamGeometry x:Key="IconAutofillGeometry">M12 21 A9 9 0 1 1 21 12 M3 12 H12 M12 3 C9.5 6 9.5 18 12 21 M12 3 C14 5.5 14.4 9 14.2 12 M15 14 L21 17 L18 18 L17 21 Z</StreamGeometry>
+        <StreamGeometry x:Key="IconImportExportGeometry">M16 7 H4 M8 3 L4 7 L8 11 M8 17 H20 M16 13 L20 17 L16 21</StreamGeometry>
+        <StreamGeometry x:Key="IconThemeSwitchGeometry">M12 4 V2 M12 22 V20 M4 12 H2 M6.3 6.3 L4.9 4.9 M6.3 17.7 L4.9 19.1 M12 7 A5 5 0 0 0 12 17 Z M16.5 8.5 A4.5 4.5 0 1 0 21 14.5 A3.5 3.5 0 0 1 16.5 8.5 Z</StreamGeometry>
+        <StreamGeometry x:Key="IconSettingsGeometry">M12 8.5 A3.5 3.5 0 1 0 12 15.5 A3.5 3.5 0 1 0 12 8.5 M19.4 15 A1.6 1.6 0 0 0 19.7 16.8 L19.8 16.9 A2 2 0 1 1 17 19.7 L16.9 19.6 A1.6 1.6 0 0 0 15.1 19.3 A1.6 1.6 0 0 0 14 20.8 V21 A2 2 0 1 1 10 21 V20.9 A1.6 1.6 0 0 0 8.9 19.4 A1.6 1.6 0 0 0 7.1 19.7 L7 19.8 A2 2 0 1 1 4.2 17 L4.3 16.9 A1.6 1.6 0 0 0 4.6 15.1 A1.6 1.6 0 0 0 3.1 14 H3 A2 2 0 1 1 3 10 H3.1 A1.6 1.6 0 0 0 4.6 8.9 A1.6 1.6 0 0 0 4.3 7.1 L4.2 7 A2 2 0 1 1 7 4.2 L7.1 4.3 A1.6 1.6 0 0 0 8.9 4.6 H9 A1.6 1.6 0 0 0 10 3.1 V3 A2 2 0 1 1 14 3 V3.1 A1.6 1.6 0 0 0 15.1 4.6 A1.6 1.6 0 0 0 16.9 4.3 L17 4.2 A2 2 0 1 1 19.8 7 L19.7 7.1 A1.6 1.6 0 0 0 19.4 8.9 V9 A1.6 1.6 0 0 0 20.9 10 H21 A2 2 0 1 1 21 14 H20.9 A1.6 1.6 0 0 0 19.4 15 Z</StreamGeometry>
+        <StreamGeometry x:Key="IconAlertGeometry">M12 4 L21 20 H3 Z M12 10 V14 M12 17 V17.2</StreamGeometry>
+    </Styles.Resources>
+
+    <Style Selector="Path.passx-icon">
+        <Setter Property="Stroke" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="StrokeThickness" Value="1.8" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeJoin" Value="Round" />
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="18" />
+        <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+
+    <Style Selector="Path.passx-icon-jade">
+        <Setter Property="Stroke" Value="{DynamicResource AccentJadeBrush}" />
+        <Setter Property="StrokeThickness" Value="1.8" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeJoin" Value="Round" />
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="Width" Value="18" />
+        <Setter Property="Height" Value="18" />
+        <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+</Styles>
